@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RoomKey">
+<title>RoomKey — Acessos</title>
+<style>
+:root{color-scheme:dark;--bg:#080a0d;--panel:#11151b;--panel2:#171d25;--line:#252d38;--text:#f2f5f8;--muted:#8c98a7;--accent:#dce7f3;--green:#65c995;--yellow:#e6bd68;--red:#ed7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:620px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 22px}.brand{font-size:13px;letter-spacing:2.5px;font-weight:800}.brand span{color:var(--muted);font-weight:500}.iconbtn{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 12px}
+h1{font-size:28px;letter-spacing:-.8px;margin:8px 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted);font-size:11px}
+.toolbar{display:flex;gap:9px;margin:15px 0}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none}.primary{background:#e8edf3;color:#10151b;border:0;border-radius:12px;padding:0 16px;font-weight:750}.primary:active,.secondary:active{opacity:.75}
+.list{display:grid;gap:10px}.room{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.roomtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.roomname{font-size:17px;font-weight:750}.roommeta{font-size:12px;color:var(--muted);margin-top:4px}.badge{font-size:10px;border-radius:30px;padding:5px 8px;background:#1b2923;color:var(--green);white-space:nowrap}.badge.free{background:#242a32;color:#aab5c2}.codebar{display:flex;align-items:center;gap:8px;margin-top:15px;padding:11px 10px;background:#0b0e12;border:1px solid #202833;border-radius:12px}.code{font-size:19px;font-weight:750;letter-spacing:3px;flex:1;overflow:hidden;text-overflow:ellipsis}.smallbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;font-size:12px}.actions{display:flex;gap:7px;margin-top:10px}.actions button{flex:1}.empty{border:1px dashed var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted);font-size:13px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5;backdrop-filter:blur(12px)}.dialog{width:100%;max-width:420px;background:#11161d;border:1px solid var(--line);border-radius:22px;padding:22px;max-height:90vh;overflow:auto}.dialog h2{margin:0 0 7px;font-size:21px}.dialog p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.5}.field{display:block;margin:13px 0}.field span{display:block;color:var(--muted);font-size:11px;margin:0 0 7px}.field input,.field select{width:100%;background:#090c10;border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--text);outline:none}.dialogbuttons{display:flex;gap:9px;margin-top:18px}.dialogbuttons button{min-height:45px;flex:1}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:15px}.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#e8edf3;color:#111820;padding:11px 16px;border-radius:30px;font-size:12px;font-weight:700;z-index:10;box-shadow:0 8px 30px #0008;white-space:nowrap}
+.footer{margin:22px 2px 0;text-align:center;color:#687382;font-size:10px;line-height:1.6}
+@media(min-width:560px){body{padding-top:25px}.top{padding-top:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="top"><div class="brand">ROOMKEY <span>/ PRIVATE ACCESS</span></div><button class="iconbtn" id="lockBtn" aria-label="Bloquear">⌑ Bloquear</button></header>
+ <main id="app" class="hidden">
+  <h1>Acessos aos quartos</h1><p class="sub">Códigos guardados de forma cifrada neste iPhone.</p>
+  <section class="stats"><div class="stat"><b id="total">0</b><small>Total de quartos</small></div><div class="stat"><b id="occupied">0</b><small>Ocupados</small></div><div class="stat"><b id="available">0</b><small>Disponíveis</small></div></section>
+  <div class="toolbar"><input id="search" class="search" placeholder="Pesquisar quarto…" autocomplete="off"><button class="primary" id="addBtn">＋ Adicionar</button></div>
+  <section id="rooms" class="list"></section>
+  <div class="footer">ROOMKEY · Os dados permanecem neste navegador.<br>Bloqueia a aplicação quando terminares.</div>
+ </main>
+</div>
+<div id="gate" class="overlay">
+ <div class="dialog">
+  <div class="brand" style="margin-bottom:20px">ROOMKEY <span>/ PRIVATE ACCESS</span></div>
+  <h2 id="gateTitle">Acesso protegido</h2>
+  <p id="gateText">Introduz o teu PIN para abrir a gestão dos quartos.</p>
+  <label class="field"><span id="pinLabel">PIN</span><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="••••••" autocomplete="off"></label>
+  <label class="field hidden" id="confirmWrap"><span>CONFIRMAR PIN</span><input id="pin2" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" autocomplete="off"></label>
+  <div class="dialogbuttons"><button class="primary" id="unlockBtn">Continuar</button></div>
+  <div class="hint" id="gateHint">O PIN deve ter pelo menos 6 dígitos. Não o percas: não existe recuperação.</div>
+ </div>
+</div>
+<div id="editor" class="overlay hidden">
+ <div class="dialog">
+  <h2 id="editorTitle">Novo quarto</h2><p>Preenche os dados de acesso.</p>
+  <label class="field"><span>QUARTO / IDENTIFICAÇÃO</span><input id="roomName" maxlength="40" placeholder="Ex.: 101"></label>
+  <label class="field"><span>CÓDIGO DE ENTRADA</span><input id="roomCode" maxlength="40" placeholder="Código de acesso" autocomplete="off"></label>
+  <label class="field"><span>CHECK-IN</span><input id="checkin" type="date"></label>
+  <label class="field"><span>CHECK-OUT</span><input id="checkout" type="date"></label>
+  <div class="dialogbuttons"><button class="secondary" id="cancelEdit">Cancelar</button><button class="primary" id="saveRoom">Guardar</button></div>
+ </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+(()=> {
+'use strict';
+const DB='roomkey_encrypted_v1', SALT='roomkey_salt_v1';
+let key=null, data=[], editing=null, shown=new Set(), failures=0, lockedUntil=0, idleTimer;
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(), dec=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),1900)}
+async function derive(pin,salt){const material=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encrypt(){const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));localStorage.setItem(DB,JSON.stringify({iv:b64(iv),cipher:b64(cipher)}))}
+async function decrypt(k){const box=JSON.parse(localStorage.getItem(DB));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(box.iv)},k,un64(box.cipher));return JSON.parse(dec.decode(plain))}
+function showApp(){ $('gate').classList.add('hidden');$('app').classList.remove('hidden');render();resetIdle()}
+function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(lock,2*60*1000)}
+function lock(){key=null;data=[];shown.clear();$('app').classList.add('hidden');$('gate').classList.remove('hidden');$('pin').value='';$('pin2').value='';$('gateTitle').textContent='Acesso protegido';$('gateText').textContent='Introduz o teu PIN para abrir a gestão dos quartos.';$('pinLabel').textContent='PIN';$('confirmWrap').classList.add('hidden');$('unlockBtn').textContent='Desbloquear';$('gateHint').textContent='Bloqueio automático após 2 minutos de inatividade.'}
+async function gateAction(){
+ const pin=$('pin').value;
+ if(Date.now()<lockedUntil){toast('Aguarda antes de tentar novamente.');return}
+ if(!/^\d{6,12}$/.test(pin)){toast('O PIN deve ter 6 a 12 dígitos.');return}
+ const exists=localStorage.getItem(SALT);
+ try{
+  if(!exists){
+   if(pin!==$('pin2').value){toast('Os PINs não coincidem.');return}
+   const salt=crypto.getRandomValues(new Uint8Array(16));localStorage.setItem(SALT,b64(salt));key=await derive(pin,salt);data=[];await encrypt();showApp();
+  }else{
+   key=await derive(pin,un64(exists));data=await decrypt(key);failures=0;showApp();
+  }
+ }catch(e){key=null;failures++;$('pin').value='';toast('PIN incorreto.');if(failures>=5){lockedUntil=Date.now()+30000;failures=0;toast('Bloqueado durante 30 segundos.')}} 
+}
+function dates(r){const today=new Date().toISOString().slice(0,10);return r.checkin&&r.checkout&&r.checkin<=today&&r.checkout>=today}
+function fmt(s){if(!s)return '—';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=$('search').value.toLowerCase();const list=data.filter(r=>(r.name+' '+r.code).toLowerCase().includes(q));
+ $('total').textContent=data.length;$('occupied').textContent=data.filter(dates).length;$('available').textContent=data.length-data.filter(dates).length;
+ $('rooms').innerHTML=list.length?list.map(r=>{const i=data.indexOf(r),active=dates(r),visible=shown.has(i);return `<article class="room"><div class="roomtop"><div><div class="roomname">${safe(r.name)}</div><div class="roommeta">Entrada: ${fmt(r.checkin)} · Saída: ${fmt(r.checkout)}</div></div><span class="badge ${active?'':'free'}">${active?'Ocupado':'Disponível'}</span></div><div class="codebar"><div class="code">${visible?safe(r.code):'••••••••'}</div><button class="smallbtn" data-action="show" data-i="${i}">${visible?'Esconder':'Revelar'}</button><button class="smallbtn" data-action="copy" data-i="${i}">Copiar</button></div><div class="actions"><button class="smallbtn" data-action="edit" data-i="${i}">Editar</button><button class="smallbtn" data-action="delete" data-i="${i}">Eliminar</button></div></article>`}).join(''):'<div class="empty">Ainda não existem quartos.<br>Carrega em “Adicionar” para começar.</div>';
+}
+function openEditor(i=null){editing=i;const r=i===null?{}:data[i];$('editorTitle').textContent=i===null?'Adicionar quarto':'Editar quarto';$('roomName').value=r.name||'';$('roomCode').value=r.code||'';$('checkin').value=r.checkin||'';$('checkout').value=r.checkout||'';$('editor').classList.remove('hidden')}
+async function saveRoom(){const name=$('roomName').value.trim(),code=$('roomCode').value.trim();if(!name||!code){toast('Indica o quarto e o código.');return}const r={name,code,checkin:$('checkin').value,checkout:$('checkout').value};if(r.checkin&&r.checkout&&r.checkout<r.checkin){toast('A saída não pode ser anterior à entrada.');return}if(editing===null)data.unshift(r);else data[editing]=r;await encrypt();$('editor').classList.add('hidden');render();toast('Guardado com segurança.')}
+$('unlockBtn').addEventListener('click',gateAction);$('pin').addEventListener('keydown',e=>{if(e.key==='Enter'){if(localStorage.getItem(SALT))gateAction();else $('pin2').focus()}});$('pin2').addEventListener('keydown',e=>{if(e.key==='Enter')gateAction()});
+$('addBtn').addEventListener('click',()=>openEditor());$('cancelEdit').addEventListener('click',()=>$('editor').classList.add('hidden'));$('saveRoom').addEventListener('click',saveRoom);$('search').addEventListener('input',render);$('lockBtn').addEventListener('click',lock);
+$('rooms').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const i=Number(b.dataset.i),a=b.dataset.action,r=data[i];if(a==='show'){shown.has(i)?shown.delete(i):shown.add(i);render()}if(a==='copy'){try{await navigator.clipboard.writeText(r.code);toast('Código copiado.')}catch{toast('Não foi possível copiar.')}}if(a==='edit')openEditor(i);if(a==='delete'&&confirm(`Eliminar o quarto ${r.name}?`)){data.splice(i,1);shown.clear();await encrypt();render();toast('Quarto eliminado.')}});
+['click','touchstart','keydown','scroll'].forEach(ev=>document.addEventListener(ev,()=>{if(key)resetIdle()},{passive:true}));
+if(!localStorage.getItem(SALT)){$('gateTitle').textContent='Criar PIN de segurança';$('gateText').textContent='Define um PIN para proteger os códigos dos quartos neste iPhone.';$('confirmWrap').classList.remove('hidden');$('unlockBtn').textContent='Criar proteção';$('gateHint').textContent='Escolhe 6 a 12 dígitos. Se te esqueceres do PIN, os dados cifrados não poderão ser recuperados.'}
+if(!window.crypto?.subtle){$('gateText').textContent='Este navegador não suporta a cifragem necessária. Abre a aplicação através de um endereço HTTPS.';$('unlockBtn').disabled=true}
+})();
+</script>
+</body>
+</html>
